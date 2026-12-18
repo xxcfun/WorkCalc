@@ -296,7 +296,7 @@ form>.row{border-top:1px solid #e0e4db;padding-top:6px}
 <div class="note" id="change" aria-live="polite"></div></div>
 </div>
 
-<div class="ticket-end"><div class="barcode" aria-hidden="true"></div>辛苦了 · 祝你准点下班</div>
+<div class="ticket-end"><div class="barcode" aria-hidden="true"></div>下班就跑 · 别回头</div>
 </section></dialog>
 </div>
 <footer>打工算盘<small>时间有价，工作体验也值得考虑。</small></footer>
@@ -325,42 +325,42 @@ mobile.addEventListener('change',layout)
 receiptDialog.onclick=e=>{if(e.target===receiptDialog||e.target.id==='close')receiptDialog.close()}
 function tips(rate, commute, hours, days){
  const common=[
-  '🪑 本月和椅子相处了 '+fmt(hours)+' 小时。论陪伴，它比谁都稳定。',
-  '📅 这个月上班 '+fmt(days)+' 天，闹钟申请把你列为紧急联系人。',
-  '🎧 按每首歌 3 分钟算，本月工时够听 '+fmt(Math.floor(hours*20))+' 首歌。单曲循环《快下班》。',
-  '🍅 本月能装下 '+fmt(Math.floor(hours*60/25))+' 个 25 分钟的番茄钟。凑够一锅，还是没空做饭。',
-  '🖥️ 每天工作 '+fmt(hours/days)+' 小时，电脑问你：咱俩到底谁是外设？'
+  '这B班一个月坐了 '+fmt(hours)+' 小时。椅子还能报废换新，你的腰找谁报销？',
+  '一个月上 '+fmt(days)+' 天班，老板还问你有没有归属感。咋，户口也得迁过来？',
+  '这月工时够听 '+fmt(Math.floor(hours*20))+' 首三分钟的歌。结果天天听领导单曲循环“我简单说两句”。',
+  '上班 '+fmt(hours)+' 小时，写周报愣是憋不出三行。光回“收到”能算一条不？',
+  '每天干 '+fmt(hours/days)+' 小时，电脑下班还能关机，你咋还得回群消息？'
  ]
- if(commute===0)common.push('🛋️ 通勤 0 分钟。打卡前最堵的一段路，是从被窝到被窝边。')
- if(commute>=1)common.push('🎮 每月通勤能打 '+Math.floor(commute*3)+' 局 20 分钟的游戏，可惜一路都在玩真人版挤一挤。')
- if(commute>=8)common.push('🚲 每月光在路上就够上 '+Math.floor(commute/8)+' 个八小时班。建议给背包也发份工资。')
- if(hours/days>8)common.push('🌙 每月超过每天 8 小时的部分有 '+fmt(hours-8*days)+' 小时。办公室的灯都认识你了。')
- if(rate<0)return [...common, '🧮 这一个小时倒贴了 '+money(-rate)+'，工位是按小时出租的吗？','🎟️ 上班还得倒贴，你买的是工位月票吗？','💸 别人的工资到账，你的工资在反向导航。']
- if(rate===0)return [...common,'🪄 工资消失术表演成功，掌声送给每月开销。','🔄 收支完美抵消，钱包原地踏步，步数全算给你了。','🧾 工资刚进门，开销就把它接走了。']
+ if(commute===0)common.push('通勤 0 分钟，省下的路费挺香。等等，谁把公司搬我家来了？')
+ if(commute>=1)common.push('一个月赶路 '+fmt(commute)+' 小时。公司打卡只认进门那一秒，前面全算你自驾游呗？')
+ if(commute>=8)common.push('光通勤就白送了 '+Math.floor(commute/8)+' 个八小时班。你这哪是入职，分明是买一赠一还包邮。')
+ if(hours/days>8)common.push('按每天 8 小时算，这月多干了 '+fmt(hours-8*days)+' 小时。老板说把公司当家，你还真住下了？')
+ if(rate<0)return [...common,'这B班每小时还得倒贴 '+money(-rate)+'。你是来打工的，还是来给老板天使投资的？','越上班越穷，你跟老板到底谁给谁发工资？','上个班还得花钱买罪受，这工位是景区里的观景位啊？']
+ if(rate===0)return [...common,'忙活一个月，扣完开销刚好剩个零。图啥，图公司 Wi-Fi 没密码？','这B班上得分文不剩。老板喊你合伙人，你合着只负责出人？','一分钱没落着，倒攒了一肚子气。咋，准备卖气球啊？']
  const lines=[...common]
- if(rate<4)lines.push('🔋 充电宝按 4 元一小时算，躺着都比你赚得多。它给人充电，谁给你充电？')
- if(rate<10)lines.push('🅿️ 假如停车一小时收 10 元，你忙活一小时，还没一块空地收得多。')
+ if(rate<4)lines.push('这B班上的都没充电宝的时薪贵，你在图啥？人家躺着一小时还收 4 块呢。')
+ if(rate<10)lines.push('停车位一小时收 10 块，你还没它挣得多。它天天躺平，谁敢说它没上进心？')
  const minutes=price=>fmt(Math.ceil(price*60/rate))
  const count=price=>fmt(Math.floor(rate/price))
  lines.push(
-  '🥟 早餐按 8 元算，今天第一口包子，要靠约 '+minutes(8)+' 分钟的班来买单。',
-  '🛵 配送费 6 元，约等于你工作 '+minutes(6)+' 分钟。突然觉得下楼也挺好。',
-  '🧺 省下 20 元运费，相当于少上约 '+minutes(20)+' 分钟班。为了凑单又花 80 元的事先不提。',
-  '🧦 如果 10 分钟的会能改成一句话，你就省下了价值 '+money(rate/6)+' 的时间。',
-  '🎤 一首 4 分钟的歌值 '+money(rate/15)+' 的工时。听完副歌，钱包也跟着动了。',
-  '🍿 追完一集 45 分钟的剧，相当于 '+money(rate*.75)+' 的工时。自动播放下一集前请三思。',
-  '🧸 抓娃娃按 2 元一次，工作约 '+minutes(2)+' 分钟换一次机会。爪子松不松另说。',
-  '🍦 甜筒按 5 元一个，工作约 '+minutes(5)+' 分钟就够了。先买再上班的话，小心它化了。'
+  '8 块钱的早餐，得干 '+minutes(8)+' 分钟才挣回来。难怪叫早点，白干这段得趁早。',
+  '外卖配送费 6 块，抵你干 '+minutes(6)+' 分钟。要不让饭自己想想办法？',
+  '为省 20 块运费凑单买了 80 块的破烂。恭喜，又给这B班续了 '+minutes(60)+' 分钟。',
+  '领导说“再耽误大家十分钟”。行，按你这时薪，先扫 '+money(rate/6)+' 再开麦。',
+  '摸鱼听了首 4 分钟的歌，带薪赚了 '+money(rate/15)+'。再放一遍，这回给自己挣个安可。',
+  '开会 45 分钟，花了公司 '+money(rate*.75)+'，最后决定下次再议。好家伙，还是连续剧。',
+  '抓一次娃娃 2 块，得干 '+minutes(2)+' 分钟。爪子一松，跟老板说的年终奖一个德行。',
+  '5 块钱的甜筒，得上 '+minutes(5)+' 分钟班。老板画的饼倒是免费，就是有点噎。'
  )
- if(rate>=20)lines.push('🚲 骑车半小时按 2 元算，一小时工资够骑 '+count(2)+' 趟。腿说它不同意。')
- if(rate>=60)lines.push('🪙 你每分钟能赚 '+money(rate/60)+'。等微波炉叮一声，饭钱又回来一点。')
- if(rate<18)lines.push('🧋 一杯 18 元的奶茶，要上班约 '+minutes(18)+' 分钟。珍珠请一颗一颗慢慢嚼。')
- if(rate<40)lines.push('🎬 电影票按 40 元算，要工作约 '+minutes(40)+' 分钟。片尾字幕也得看完才回本。')
- if(rate>=12)lines.push('☕ 一小时能换 '+count(12)+' 杯 12 元的咖啡。上班赚咖啡，喝咖啡继续上班。')
- if(rate>=30)lines.push('🍜 按一碗面 15 元算，一小时能端走 '+count(15)+' 碗。老板，加个蛋，今天有底气。')
- if(rate>=50)lines.push('🐱 猫罐头按 10 元一个算，你每小时能挣 '+count(10)+' 个。猫主子批准你明天继续出门。')
- if(rate>=100)lines.push('🍲 一顿火锅算 100 元，工作约 '+minutes(100)+' 分钟就够了。锅底可能还没开。')
- if(commute>=2)lines.push('🚇 每月通勤够看完 '+Math.floor(commute/2)+' 部两小时的电影。可惜每天都在重播《上下班》。')
+ if(rate>=20)lines.push('共享单车按次收 2 块，你一小时够骑 '+count(2)+' 趟。车到点就加钱，你加班怎么靠自觉？')
+ if(rate>=60)lines.push('你一分钟就值 '+money(rate/60)+'。谁再发 59 秒语音，直接甩收款码。')
+ if(rate<18)lines.push('一杯 18 块的奶茶要干 '+minutes(18)+' 分钟。店员问几分糖，你说几分命？')
+ if(rate<40)lines.push('40 块的电影票得干 '+minutes(40)+' 分钟。还看啥悬疑片啊，你工资去哪儿了就够悬疑的。')
+ if(rate>=12)lines.push('一小时够买 '+count(12)+' 杯 12 块的咖啡。自己掏钱提神给老板干活，生产资料还得自备啊？')
+ if(rate>=30)lines.push('一小时能挣 '+count(15)+' 碗 15 块的面。下次老板画饼，你就说主食够了，来点现金。')
+ if(rate>=50)lines.push('你一小时能挣 '+count(10)+' 个十块钱的猫罐头。你敢提离职，家里那位第一个挠你。')
+ if(rate>=100)lines.push('干 '+minutes(100)+' 分钟就够炫顿百元火锅。这B班你要不想上，往旁边挪挪，我来。')
+ if(commute>=2)lines.push('通勤够看 '+Math.floor(commute/2)+' 部两小时的电影。你倒好，天天亲自出演《人在囧途》。')
  return lines
 }
 function printDate(){
@@ -376,12 +376,12 @@ function clearResult(){
 }
 let previous='',pool=[],key=''
 const grades=[
- [0,'血亏','倒贴上班费'],
- [15,'不值','钱包想辞职'],
- [30,'勉强值','全靠饭撑着'],
- [50,'还挺值','鸡腿自由了'],
- [100,'真值','周一也顺眼'],
- [Infinity,'值爆了','闹钟都带笑']
+ [0,'血亏','你养老板？'],
+ [15,'不值','图啥呢？'],
+ [30,'勉强值','凑合混吧'],
+ [50,'还挺值','钱给到位了'],
+ [100,'真值','这气能忍'],
+ [Infinity,'值爆了','缺人喊我']
 ]
 function grade(rate){
  return grades.find(([limit])=>rate<limit)
