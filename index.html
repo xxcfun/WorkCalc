@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这个班上得值不值？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f2e9;color:#183b32;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:32px 28px}
+header,footer,.row,label,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #bbc6bb;padding-bottom:18px}
+strong{display:flex;align-items:center;gap:9px}
+svg{width:36px;height:36px}
+small,footer,.note{font-size:13px;color:#576e64}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9%;margin:48px 0}
+h1{font-size:clamp(29px,4vw,44px);letter-spacing:-.05em;line-height:1.25;margin:8px 0}
+mark{color:inherit;background:linear-gradient(transparent 67%,#ffbf55 0)}
+p{margin:8px 0 25px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer;font-weight:650}
+button{border:0;background:none;padding:8px;color:#14634c;font-size:14px}
+button:hover{filter:brightness(.87);text-decoration:underline}
+label{margin:12px 0;font-weight:550}
+.field{display:flex;align-items:center;background:#fffefa;border:1px solid #ccd3c8;border-radius:10px;padding:12px;width:52%;font-size:14px;color:#586d62;white-space:nowrap}
+.field:focus-within{outline:2px solid #368362}
+input[type=number]{width:100%;min-width:0;background:none;text-align:right;border:none;outline:none;font:bold 19px monospace;color:#173b32;margin-right:10px;appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+summary{font-size:14px;padding:10px 0}
+summary:after{content:'＋'}
+details[open]>summary:after{content:'－'}
+.primary{background:#105b46;color:white;border-radius:10px;width:100%;padding:15px;font-size:17px;margin:15px 0}
+.paper{position:relative;background:#fffef9;padding:32px 34px;filter:drop-shadow(0 9px 13px #35342317);align-self:start;outline:none}
+.paper:before,.paper:after{content:'';position:absolute;left:0;right:0;height:9px;background:linear-gradient(135deg,#fffef9 50%,transparent 51%) 0 0/18px 18px,linear-gradient(225deg,#fffef9 50%,transparent 51%) 0 0/18px 18px;bottom:-9px}
+.paper:before{top:-9px;transform:rotate(180deg)}
+h2{text-align:center;letter-spacing:.17em;margin:0;font-size:21px}
+hr{border:none;border-top:1px dashed #a8afa5;margin:18px 0}
+.center{text-align:center}
+.price{font:bold clamp(38px,5vw,62px)/1.3 monospace;letter-spacing:-.06em;overflow-wrap:anywhere}
+
+.row{margin:9px 0;font-size:15px}
+b{font-variant-numeric:tabular-nums}
+.bar{background:#ffb84a;border-radius:6px;overflow:hidden;margin:16px 0 8px}
+#work{height:9px;background:#216d54}
+.sim{background:#edf3e9;border-radius:9px;padding:12px 15px;margin:12px 0}
+input[type=range]{width:100%;accent-color:#17644a}
+.barcode{width:155px;margin:18px auto 0;height:28px;background:repeating-linear-gradient(90deg,#234539 0 2px,transparent 2px 4px,#234539 4px 5px,transparent 5px 7px,#234539 7px 12px,transparent 12px 16px,#234539 16px 17px,transparent 17px 19px)}
+[hidden]{display:none!important}
+#error{color:#a13718}
+footer{border-top:1px solid #ccd3c8;padding-top:15px}
+@media(max-width:740px){main{max-width:520px;padding:20px 17px}.grid{display:block;margin:28px 0}.paper{margin:36px 0;padding:24px 18px}header small{font-size:11px}.field{padding:10px}.price{font-size:44px}}
+
+main{max-width:1060px;padding:14px 26px}
+header{padding-bottom:10px}
+.grid{margin:22px 0;gap:6%;align-items:center;grid-template-columns:1fr 1.1fr}
+footer{padding-top:7px}
+p{margin:4px 0 12px}
+label,.row{margin:7px 0}
+.field{padding:8px 12px}
+hr{margin:10px 0}
+summary{padding:6px 0}
+.primary{margin:10px 0 0;padding:12px}
+dialog{position:static;width:100%;max-width:100%;max-height:none;padding:0;margin:0;border:0;background:none;color:inherit;overflow:visible}
+.paper{padding:18px 25px}
+.price{font-size:46px;line-height:1.1}
+
+#joke{font-weight:650;font-size:15px;line-height:1.45}
+
+
+
+
+
+#empty{padding:32px 0;color:#64776c}
+#hint{margin:14px auto 4px;background:#fff0cc;padding:12px 15px 6px;border-radius:12px}
+#next{font-size:13px;padding:6px}
+#price{margin-top:5px}
+
+.bar{margin:6px 0}
+.sim{margin:5px 0;padding:6px 12px}
+.sim .row{margin:2px 0}
+
+#close{display:none}
+
+
+@media(min-width:741px) and (max-height:800px){
+main{padding-block:7px}.grid{margin:13px 0}footer{display:none}.paper{padding:10px 20px}hr{margin:6px 0}.row,label{margin:4px 0}.price{font-size:39px}.field{padding:6px 9px}h1{font-size:34px}
+}
+@media(max-width:740px){
+main{padding:12px 16px}.grid{margin:18px 0}footer{display:none}
+dialog:modal{position:fixed;margin:auto;width:min(94vw,440px);max-height:96dvh;overflow:auto;border-radius:17px;overscroll-behavior:contain}
+dialog::backdrop{background:#09281fcc;backdrop-filter:blur(4px)}
+body:has(dialog:modal){overflow:hidden}
+#close{display:block;position:absolute;right:6px;top:3px;font-size:23px;width:44px;height:44px;padding:0}
+.paper{padding:14px 16px;filter:none}.paper:before,.paper:after{display:none}
+h2{font-size:17px}.price{font-size:39px}.row{margin:4px 0;font-size:14px}hr{margin:6px 0}
+
+#joke{font-size:14px}.sim{padding:5px 10px}
+}
+@media(max-width:740px) and (max-height:730px){
+.paper{padding:9px 14px;line-height:1.32}.price{font-size:34px}
+summary{padding:3px 0}.sim{margin:3px 0}
+}
+
+body{background-color:#f4f3eb;background-image:radial-gradient(#264e3812 .9px,transparent 1px);background-size:18px 18px}
+form{background:#fffef9;border:1px solid #e1e3d9;border-radius:22px;padding:clamp(16px,2vw,28px)}
+h1{font-size:clamp(26px,3.25vw,38px);margin-top:0}
+form p{color:#587166;font-size:14px}
+.field{background:#f6f7f1;border-color:#e1e6da}
+form>.row{border-top:1px solid #e0e4db;padding-top:6px}
+#sample{display:inline-block;letter-spacing:0;font-size:12px;background:#ffefc2;padding:2px 7px;border-radius:6px;margin-left:8px;vertical-align:middle}
+#hint{border-radius:12px;text-align:left;display:flex;flex-direction:column}
+#next{align-self:flex-end;color:#855113}
+#job:before,#road:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#216d54;margin-right:6px}
+#road:before{background:#ffb84a}
+
+#example{padding-right:0}
+#submit{margin-top:14px}
+@media(max-width:740px){main{padding:12px}.grid{margin:12px 0}form{padding:16px 13px 8px}h1{font-size:clamp(25px,7vw,32px)}.field{padding:9px}.row,label{font-size:14px}#submit{font-size:16px}}
+@media(min-width:741px) and (max-height:780px){form{padding:14px 20px 6px}.grid{gap:4%}}
+
+.field input::placeholder{color:#9aa69e;opacity:1}
+.field input:focus::placeholder{opacity:0}
+.paper:has(#sample:not([hidden])) :is(#verdict,#result,h2){color:#84938b}
+.paper:has(#sample:not([hidden])) :is(small,.note,#next){color:#819088}
+.paper:has(#sample:not([hidden])) #hint{background:#fff6df}
+@media(min-width:741px){
+ main{min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between}
+ .grid{width:100%;margin:14px auto;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+ .paper{padding-block:14px}
+ form{padding-block:16px 8px}
+ #hint{margin-top:9px;padding:9px 13px 3px}
+ .price{font-size:42px}
+}
+@media(min-width:741px) and (max-height:850px){
+ footer{display:none}
+ main{padding-block:6px;justify-content:center}
+ .grid{margin:12px auto}
+ .field{padding:6px 10px}
+ label,.row{margin:4px 0}
+ form{padding:12px 18px 4px}
+ #submit{margin-top:8px;padding:10px}
+ .paper{padding:9px 18px}
+}
+@media(min-width:741px) and (max-height:680px){
+ header{display:none}
+ main{line-height:1.3}
+ .grid{margin:6px auto}
+ .field{padding:4px 8px}
+ .price{font-size:34px}
+ h1{font-size:28px}
+ form p{margin-bottom:5px}
+}
+
+/* Thermal receipt */
+#receiptDialog{max-width:432px;justify-self:center;filter:drop-shadow(1px 6px 9px #3f402b20)}
+#receiptDialog:modal{background:transparent;border-radius:0}
+.paper{
+ --cut:7px;
+ padding:calc(16px + var(--cut)) 26px;
+ background:repeating-linear-gradient(0deg,#75643104 0 1px,transparent 1px 4px),#fffef9;
+ color:#283b34;filter:none;font:15px/1.38 ui-monospace,Menlo,monospace;
+ mask:conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) top/14px 7px repeat-x,
+ linear-gradient(#000 0 0) center/100% calc(100% - 13px) no-repeat,
+ conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom/14px 7px repeat-x
+}
+.paper:before,.paper:after,.paper hr{display:none}
+.paper:has(#sample:not([hidden])){color:#84938b}
+#title{font-size:21px;letter-spacing:.19em}
+#sample{background:none;color:inherit;border:1px solid;border-radius:2px;transform:rotate(-7deg);vertical-align:2px}
+.ticket-meta,.ticket-end{font-size:12px;letter-spacing:.06em}
+.ticket-meta{display:flex;justify-content:space-between;margin:7px 0;padding-bottom:7px;border-bottom:1px dashed}
+#price{font:800 44px/1.08 ui-monospace,Menlo,monospace;letter-spacing:-.05em;margin:3px 0}
+.paper #hint,.paper:has(#sample:not([hidden])) #hint{background:none;border-radius:0;border-block:1px dashed;margin:8px 0;padding:7px 0 3px}
+#joke{font-size:14px;font-weight:500;line-height:1.45}
+#next{padding:2px 0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.paper .row{margin:5px 0;font-size:14px}
+#result>.row:has(b):after{content:"";flex:1;order:1;border-bottom:1px dotted;opacity:.55}
+#result>.row>b{order:2}
+.paper summary{padding:2px 0;font-weight:400;font-size:13px}
+.paper .bar{height:5px;border-radius:0}
+.paper .sim{background:none;border-radius:0;border-top:1px dashed;padding:5px 0 0;margin:7px 0}
+.paper input[type=range]{margin:0;display:block}
+#change{margin-top:3px}
+.ticket-end{border-top:3px double;text-align:center;padding-top:8px;letter-spacing:.17em}
+.barcode{margin:0 auto 4px;width:168px;height:26px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 6px,transparent 6px 7px,currentColor 7px 9px,transparent 9px 13px,currentColor 13px 14px,transparent 14px 16px,currentColor 16px 20px,transparent 20px 23px,currentColor 23px 24px,transparent 24px 27px)}
+@media(max-height:800px),(max-width:740px){
+ .paper{padding:16px 18px;line-height:1.28}
+ .paper .row{margin:3px 0}
+ .ticket-meta{margin:5px 0;padding-bottom:5px}
+ #price{font-size:38px}
+ .barcode{height:20px}
+ .ticket-end{padding-top:5px}
+ #close{top:7px}
+}
+@media(max-height:680px){
+ .paper{padding:12px 15px}
+ .paper #hint,.paper:has(#sample:not([hidden])) #hint{padding:3px 0;margin:4px 0}
+ .paper .row{margin:2px 0}
+ .barcode{height:16px}
+ .paper .sim{margin:4px 0}
+}
+.rates{display:grid;grid-template-columns:1fr 1fr;container-type:inline-size}
+.rates>div+div{border-left:1px dashed}
+.rates #price,.rates #daily{font:800 clamp(21px,8.4cqi,34px)/1.1 ui-monospace,Menlo,monospace;margin:4px 0;letter-spacing:-.06em}
+#formula{white-space:pre-line}
+
+#receipt .paper-stamp{--diameter:clamp(116px,16vh,138px);display:grid;
+ grid-template-columns:var(--diameter) minmax(0,1fr);column-gap:12px;
+ align-items:center;min-height:calc(var(--diameter) - 15px);padding-block:4px}
+#seal{width:var(--diameter);height:var(--diameter);margin-block:-14px;
+ grid-row:1/3;transform:rotate(-9deg);color:#aa201d;
+ pointer-events:none;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:800}
+.paper:has(#sample:not([hidden])) #seal{opacity:.92}
+#next{justify-self:end}
+@media(max-width:410px),(max-height:680px){
+ #receipt .paper-stamp{--diameter:clamp(96px,28vw,110px);column-gap:8px}
+ #joke{font-size:13px}
+}
+#form>label{margin:7px 0 2px}
+.field-tip{display:block;font-size:12px;line-height:1.45;color:#61736a}
+#form>label:focus-within+.field-tip{color:#096341;font-weight:600}
+@media(min-width:741px) and (max-height:780px){
+ #form>label{margin:4px 0 1px}
+ .field-tip{line-height:1.3}
+}
+@media(min-width:741px) and (max-height:680px){
+ #form>label{margin:2px 0 0}
+ #form>.row{margin:0;padding:0}
+ #form button:not(.primary){padding-block:4px}
+}
+</style>
+<main>
+<header><strong><svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2"><rect width="36" height="36" rx="10" fill="#105b46" stroke="none"/><rect x="7" y="12" width="22" height="15" rx="3"/><path d="M14 12V9h8v3M7 18q11 5 22 0"/><path stroke="#ffbf55" d="M18 18v5"/></svg>打工算盘</strong><small>仅在本机计算 · 不保存输入</small></header>
+<div class="grid">
+<form id="form">
+<h1>这个班上得<mark>值不值</mark>？</h1>
+<p>算上加班和通勤，你的一小时值多少钱？</p>
+<div class="row"><strong>工作信息</strong><button type="button" id="example">恢复示例 ↻</button></div>
+<label>到手月薪<span class="field"><input id="salary" aria-describedby="salary-tip" placeholder="10000" required>元</span></label>
+<small class="field-tip" id="salary-tip">填扣除个税和五险一金后实际到账的金额。</small>
+<label>每月工作天数<span class="field"><input id="days" aria-describedby="days-tip" placeholder="22" min="0.01" max="31" required>天</span></label>
+<small class="field-tip" id="days-tip">按实际出勤天数算，周末加班也算在内。</small>
+<label>每天工作时长<span class="field"><input id="hours" aria-describedby="hours-tip" placeholder="9" min="0.01" max="24" required>小时</span></label>
+<small class="field-tip" id="hours-tip">包含加班，扣除可自由支配的午休时间。</small>
+<label>每天往返通勤<span class="field"><input id="travel" aria-describedby="travel-tip" placeholder="90" max="1440" required>分钟</span></label>
+<small class="field-tip" id="travel-tip">上班和下班的路程合计，居家办公填 0。</small>
+<label>每月额外开销<span class="field"><input id="cost" aria-describedby="cost-tip" placeholder="0">元</span></label>
+<small class="field-tip" id="cost-tip">只算上班多花的交通费、餐费等，留空按 0 元算。</small>
+
+<div id="error" role="alert"></div>
+<button class="primary" id="submit">算算我的时薪和日薪　→</button>
+<div class="center"><button type="reset">清空重填</button></div>
+</form>
+<dialog id="receiptDialog" aria-labelledby="title"><section class="paper" id="receipt" tabindex="-1">
+<button id="close" aria-label="关闭结果">×</button>
+<h2 id="title">我的上班小票<small id="sample" hidden>示例</small></h2>
+<div class="ticket-meta"><time id="issued"></time><span>打工算盘 / 01 号机</span></div>
+<div class="center">
+<div id="empty"><small>真实时薪 · 元 / 小时</small><div class="price">¥ —.—</div><hr>填写工作信息，看看你的时间花在哪儿</div>
+<div id="verdict" hidden aria-live="polite">
+<div class="rates">
+<div><small>真实时薪 · 元/小时</small><div class="price" id="price"></div></div>
+<div><small>真实日薪 · 元/天</small><div class="price" id="daily"></div></div>
+</div>
+<div id="hint" class="paper-stamp">
+<svg id="seal" viewBox="0 0 144 144" role="img" aria-labelledby="worth punchline">
+<defs>
+ <path id="arc" d="M 24 73 A 48 48 0 0 1 120 73"/>
+</defs>
+<g fill="currentColor" text-anchor="middle">
+ <g fill="none" stroke="currentColor">
+  <circle cx="72" cy="72" r="68" stroke-width="4"/>
+  <circle cx="72" cy="72" r="62.5" stroke-width="1.6"/>
+  <path d="M25 56H119 M25 95H119" stroke-width="2"/>
+ </g>
+ <text font-size="14" letter-spacing="1"><textPath href="#arc" startOffset="50%">打工人鉴定专用章</textPath></text>
+ <path d="M72 30l3.2 8.4 9 .4-7 5.7 2.4 8.7-7.6-5-7.6 5 2.4-8.7-7-5.7 9-.4z"/>
+ <text id="worth" x="72" y="86" font-size="32" font-weight="900"></text>
+ <text id="punchline" x="72" y="113" font-size="16" letter-spacing=".4"></text>
+ <circle cx="72" cy="123" r="2.6"/>
+</g>
+</svg>
+<div id="joke"></div><button id="next">换个说法 ↻</button></div>
+</div></div>
+<div id="result" hidden><hr>
+
+<div class="row">到手月薪<b id="income">—</b></div>
+<div class="row">额外开销<b id="expense">—</b></div>
+<div class="row"><strong>每月净回报</strong><b id="net">—</b></div>
+<details><summary>查看计算过程和盖章规则</summary><div class="note" id="formula"></div><div class="note" id="rules"></div></details>
+<div class="row">每月投入时间<b id="total">—</b></div>
+<div class="bar"><div id="work" style="width:100%;background:#ddd"></div></div>
+<div class="row"><small id="job">工作 —</small><small id="road">通勤 —</small></div>
+
+<div class="sim"><div class="row"><label for="slider" id="scenario" style="margin:0"></label><b id="minutes"></b></div>
+<input type="range" id="slider" min="0">
+<div class="note" id="change" aria-live="polite"></div></div>
+</div>
+
+<div class="ticket-end"><div class="barcode" aria-hidden="true"></div>辛苦了 · 祝你准点下班</div>
+</section></dialog>
+</div>
+<footer>打工算盘<small>时间有价，工作体验也值得考虑。</small></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v
+const fields=['salary','days','hours','travel','cost'].map($)
+for(const el of fields){
+ el.type='number'; el.step='0.01'; el.min ||= '0'; el.max ||= '999999999'
+ el.inputMode='decimal'
+}
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('zh-CN')
+const money=n=>'¥'+fmt(n)
+function calculate(s,d,h,t,c){
+ const total=d*(h+t/60), net=s-c, rate=net/total
+ return {total,net,rate,daily:net/d}
+}
+const mobile=matchMedia('(max-width:740px)'), receiptDialog=$('receiptDialog')
+function layout(){
+ receiptDialog.close()
+ if(!mobile.matches)receiptDialog.setAttribute('open','')
+ else if(!$('result').hidden)receiptDialog.showModal()
+}
+layout()
+mobile.addEventListener('change',layout)
+receiptDialog.onclick=e=>{if(e.target===receiptDialog||e.target.id==='close')receiptDialog.close()}
+function tips(rate, commute, hours, days){
+ const common=[
+  '🪑 本月和椅子相处了 '+fmt(hours)+' 小时。论陪伴，它比谁都稳定。',
+  '📅 这个月上班 '+fmt(days)+' 天，闹钟申请把你列为紧急联系人。',
+  '🎧 按每首歌 3 分钟算，本月工时够听 '+fmt(Math.floor(hours*20))+' 首歌。单曲循环《快下班》。',
+  '🍅 本月能装下 '+fmt(Math.floor(hours*60/25))+' 个 25 分钟的番茄钟。凑够一锅，还是没空做饭。',
+  '🖥️ 每天工作 '+fmt(hours/days)+' 小时，电脑问你：咱俩到底谁是外设？'
+ ]
+ if(commute===0)common.push('🛋️ 通勤 0 分钟。打卡前最堵的一段路，是从被窝到被窝边。')
+ if(commute>=1)common.push('🎮 每月通勤能打 '+Math.floor(commute*3)+' 局 20 分钟的游戏，可惜一路都在玩真人版挤一挤。')
+ if(commute>=8)common.push('🚲 每月光在路上就够上 '+Math.floor(commute/8)+' 个八小时班。建议给背包也发份工资。')
+ if(hours/days>8)common.push('🌙 每月超过每天 8 小时的部分有 '+fmt(hours-8*days)+' 小时。办公室的灯都认识你了。')
+ if(rate<0)return [...common, '🧮 这一个小时倒贴了 '+money(-rate)+'，工位是按小时出租的吗？','🎟️ 上班还得倒贴，你买的是工位月票吗？','💸 别人的工资到账，你的工资在反向导航。']
+ if(rate===0)return [...common,'🪄 工资消失术表演成功，掌声送给每月开销。','🔄 收支完美抵消，钱包原地踏步，步数全算给你了。','🧾 工资刚进门，开销就把它接走了。']
+ const lines=[...common]
+ if(rate<4)lines.push('🔋 充电宝按 4 元一小时算，躺着都比你赚得多。它给人充电，谁给你充电？')
+ if(rate<10)lines.push('🅿️ 假如停车一小时收 10 元，你忙活一小时，还没一块空地收得多。')
+ const minutes=price=>fmt(Math.ceil(price*60/rate))
+ const count=price=>fmt(Math.floor(rate/price))
+ lines.push(
+  '🥟 早餐按 8 元算，今天第一口包子，要靠约 '+minutes(8)+' 分钟的班来买单。',
+  '🛵 配送费 6 元，约等于你工作 '+minutes(6)+' 分钟。突然觉得下楼也挺好。',
+  '🧺 省下 20 元运费，相当于少上约 '+minutes(20)+' 分钟班。为了凑单又花 80 元的事先不提。',
+  '🧦 如果 10 分钟的会能改成一句话，你就省下了价值 '+money(rate/6)+' 的时间。',
+  '🎤 一首 4 分钟的歌值 '+money(rate/15)+' 的工时。听完副歌，钱包也跟着动了。',
+  '🍿 追完一集 45 分钟的剧，相当于 '+money(rate*.75)+' 的工时。自动播放下一集前请三思。',
+  '🧸 抓娃娃按 2 元一次，工作约 '+minutes(2)+' 分钟换一次机会。爪子松不松另说。',
+  '🍦 甜筒按 5 元一个，工作约 '+minutes(5)+' 分钟就够了。先买再上班的话，小心它化了。'
+ )
+ if(rate>=20)lines.push('🚲 骑车半小时按 2 元算，一小时工资够骑 '+count(2)+' 趟。腿说它不同意。')
+ if(rate>=60)lines.push('🪙 你每分钟能赚 '+money(rate/60)+'。等微波炉叮一声，饭钱又回来一点。')
+ if(rate<18)lines.push('🧋 一杯 18 元的奶茶，要上班约 '+minutes(18)+' 分钟。珍珠请一颗一颗慢慢嚼。')
+ if(rate<40)lines.push('🎬 电影票按 40 元算，要工作约 '+minutes(40)+' 分钟。片尾字幕也得看完才回本。')
+ if(rate>=12)lines.push('☕ 一小时能换 '+count(12)+' 杯 12 元的咖啡。上班赚咖啡，喝咖啡继续上班。')
+ if(rate>=30)lines.push('🍜 按一碗面 15 元算，一小时能端走 '+count(15)+' 碗。老板，加个蛋，今天有底气。')
+ if(rate>=50)lines.push('🐱 猫罐头按 10 元一个算，你每小时能挣 '+count(10)+' 个。猫主子批准你明天继续出门。')
+ if(rate>=100)lines.push('🍲 一顿火锅算 100 元，工作约 '+minutes(100)+' 分钟就够了。锅底可能还没开。')
+ if(commute>=2)lines.push('🚇 每月通勤够看完 '+Math.floor(commute/2)+' 部两小时的电影。可惜每天都在重播《上下班》。')
+ return lines
+}
+function printDate(){
+ const date=new Date()
+ $('issued').textContent=[date.getFullYear(),date.getMonth()+1,date.getDate()].map(n=>String(n).padStart(2,'0')).join('.')
+}
+printDate()
+const initial=$('receipt').innerHTML
+function clearResult(){
+ $('receipt').innerHTML=initial
+ printDate()
+ put('error','')
+}
+let previous='',pool=[],key=''
+const grades=[
+ [0,'血亏','倒贴上班费'],
+ [15,'不值','钱包想辞职'],
+ [30,'勉强值','全靠饭撑着'],
+ [50,'还挺值','鸡腿自由了'],
+ [100,'真值','周一也顺眼'],
+ [Infinity,'值爆了','闹钟都带笑']
+]
+function grade(rate){
+ return grades.find(([limit])=>rate<limit)
+}
+function pickTip(lines){
+ const signature=JSON.stringify(lines)
+ if(key!==signature||!pool.length){
+   key=signature
+   pool=lines.slice()
+ }
+ const choices=pool.filter(line=>line!==previous)
+ previous=choices[Math.floor(Math.random()*choices.length)]||pool[0]
+ pool.splice(pool.indexOf(previous),1)
+ return previous
+}
+const example=[10000,22,9,90,760]
+function loadExample(open){
+ fields.forEach((el,i)=>{
+   el.value=''
+   el.placeholder=example[i]
+ })
+ $('submit').formNoValidate=true
+ render(open)
+}
+function edit(){
+ $('submit').formNoValidate=false
+ $('cost').placeholder='0' 
+ clearResult()
+ put('submit','算算我的时薪和日薪　→')
+}
+$('form').oninput=edit
+$('form').onreset=edit
+$('example').onclick=()=>loadExample(true)
+$('form').onsubmit=e=>{e.preventDefault();render(true)}
+function render(open){
+ clearResult()
+ const sample=$('submit').formNoValidate
+ const [s,d,h,t,c]=sample?example:fields.map(el=>Number(el.value))
+ if(h+t/60>24){put('error','每天工作和通勤合计不能超过 24 小时');return}
+ const {total,net,rate,daily}=calculate(s,d,h,t,c)
+ $('empty').hidden=true;$('result').hidden=false
+ put('price','¥ '+rate.toFixed(2))
+ const [,worth,punchline]=grade(Number(rate.toFixed(2)))
+ put('worth',worth)
+ put('punchline',punchline)
+ put('rules','趣味章只看真实时薪（元），仅供娱乐。负数为血亏，0 起不值，15 起勉强值，30 起还挺值，50 起真值，100 起值爆了。')
+ put('daily','¥ '+daily.toFixed(2))
+ put('income',money(s));put('expense','− '+money(c));put('net',money(net))
+ put('total',fmt(total)+' 小时');put('job','工作 '+fmt(d*h)+' 小时');put('road','通勤 '+fmt(d*t/60)+' 小时')
+ $('work').style.cssText='width:'+100*d*h/total+'%'
+ put('formula','日薪：'+fmt(net)+' ÷ '+fmt(d)+' ≈ '+daily.toFixed(2)+' 元/天\n时薪：（'+fmt(s)+' − '+fmt(c)+'）÷ ['+fmt(d)+' ×（'+fmt(h)+' + '+fmt(t)+' ÷ 60）] ≈ '+rate.toFixed(2)+' 元/小时')
+ $('verdict').hidden=false
+
+ $('sample').hidden=!sample
+ put('submit',sample?'查看示例小票 · ¥'+rate.toFixed(2)+'/小时':'查看我的上班小票　→')
+ const lines=tips(rate,d*t/60,d*h,d)
+ const refresh=()=>put('joke',pickTip(lines))
+ refresh()
+ $('next').onclick=refresh
+ const slider=$('slider')
+ put('scenario',t?'每天少通勤':'每天少工作')
+ slider.max=t||Math.max(0,Math.floor(h*60-1))
+ slider.value=Math.min(30,+slider.max)
+ slider.oninput=()=>{
+ const m=+slider.value
+ put('minutes',m+' 分钟')
+ put('change','收支不变，每月省 '+fmt(d*m/60)+' 小时，时薪 ¥'+(net/(total-d*m/60)).toFixed(2))
+ }
+ slider.oninput()
+ if(open&&mobile.matches){receiptDialog.showModal();receiptDialog.scrollTop=0}
+}
+loadExample(false)
+</script>
+</html>
